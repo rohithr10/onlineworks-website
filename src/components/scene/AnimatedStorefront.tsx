@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { Pause, Play } from "lucide-react";
-import { layouts, stages } from "@/animation/storyline";
+import { layouts } from "@/animation/storyline";
 import { media } from "@/lib/gsap";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { AnimatedCustomer, looks } from "./AnimatedCustomer";
@@ -13,7 +13,7 @@ export function AnimatedStorefront() {
   const root = useRef<HTMLElement>(null);
   const compact = useMediaQuery(media.compact);
   const l = layouts[compact ? "compact" : "wide"];
-  const { stage, paused, togglePause, goTo } = useStorefrontScene(root, l);
+  const { paused, togglePause } = useStorefrontScene(root, l);
 
   const start = (x: number) => ({ x, y: l.ground, scale: l.actorScale });
   const inward = compact ? 40 : 0;
@@ -66,25 +66,7 @@ export function AnimatedStorefront() {
       </svg>
 
       <div className="relative bg-[#0a1224] pb-20 pt-3 stage:pb-28">
-        <div className="shell flex items-center gap-4">
-          <div className="relative grow">
-            <div className="absolute inset-x-0 top-0 h-px bg-white/15" />
-            <div data-progress className="absolute inset-x-0 top-0 h-px origin-left bg-warm" style={{ transform: "scaleX(0)" }} />
-            <ol className="grid grid-cols-4">
-              {stages.map((s, i) => (
-                <li key={s}>
-                  <button
-                    type="button"
-                    onClick={() => goTo(i)}
-                    aria-current={stage === i ? "step" : undefined}
-                    className={`min-h-11 w-full pt-3 text-left text-[0.78rem] font-medium tracking-tight transition-colors duration-500 sm:text-base ${stage === i ? "text-warm" : "text-silver hover:text-soft"}`}
-                  >
-                    {s}
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className="shell flex justify-end">
           <button
             type="button"
             onClick={togglePause}

@@ -1,8 +1,6 @@
 import type { gsap as Gsap } from "gsap";
 import type { ActorState } from "./walkRig";
 
-export const stages = ["Discovery", "Attention", "Enquiry", "Conversion"] as const;
-
 export type SceneLayout = {
   viewBox: string;
   enterLeft: number;
@@ -85,10 +83,8 @@ export function setTableau(w: World, cast: Cast, l: SceneLayout) {
 }
 
 /** Sixteen seconds. Everyone starts off-screen and ends indoors, so the loop has no seam. */
-export const stageTimes = [0, 3.7, 5.6, 8.2];
-export const LOOP = 16.4;
 
-export function buildStoryline(gsap: typeof Gsap, w: World, cast: Cast, l: SceneLayout, onStage: (i: number) => void) {
+export function buildStoryline(gsap: typeof Gsap, w: World, cast: Cast, l: SceneLayout) {
   const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: "none" } });
   const { a, b, c, d } = cast;
   const pop = { ease: "back.out(1.9)", duration: 0.65 };
@@ -103,8 +99,6 @@ export function buildStoryline(gsap: typeof Gsap, w: World, cast: Cast, l: Scene
   const toDoor = (who: ActorState, at: number, duration: number) =>
     tl.to(who, { x: DOOR.x, duration }, at)
       .to(who, { y: DOOR.y + 12, scale: l.actorScale * 0.92, duration: duration * 0.6 }, at + duration * 0.4);
-
-  stageTimes.forEach((t, i) => tl.call(onStage, [i], Math.max(t, 0.01)));
 
   // 1. Discovery
   tl.to(a, { x: l.stopA, duration: 3.5, ease: "sine.out" }, 0)

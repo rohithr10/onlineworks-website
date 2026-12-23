@@ -2,13 +2,12 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { gsap, media } from "@/lib/gsap";
 import { WalkRig } from "@/animation/walkRig";
-import { LOOP, buildStoryline, createCast, idleWorld, setTableau, stageTimes, type Cast, type SceneLayout } from "@/animation/storyline";
+import { buildStoryline, createCast, idleWorld, setTableau, type Cast, type SceneLayout } from "@/animation/storyline";
 
 const DEPTHS: Record<string, [number, number]> = { sky: [-5, 10], far: [-20, 34], mid: [-12, 20], near: [-6, 0], front: [9, 0] };
 
 /** Runs the scene: story timeline, walk rigs, light, parallax, hover/tap and visibility. */
 export function useStorefrontScene(root: RefObject<HTMLElement | null>, layout: SceneLayout) {
-  const [stage, setStage] = useState(0);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const timeline = useRef<gsap.core.Timeline | null>(null);
@@ -27,9 +26,8 @@ export function useStorefrontScene(root: RefObject<HTMLElement | null>, layout: 
     });
     const lit = [...el.querySelectorAll<SVGGElement>("[data-world]")].map((node) => ({ node, key: node.dataset.world as string, last: "" }));
     const layers = [...el.querySelectorAll<SVGGElement>("[data-layer]")].map((node) => ({ node, d: DEPTHS[node.dataset.layer!] }));
-    const progress = el.querySelector<HTMLElement>("[data-progress]");
 
-    const tl = buildStoryline(gsap, world, cast, layout, setStage);
+    const tl = buildStoryline(gsap, world, cast, layout);
     timeline.current = tl;
 
     let time = 0;
@@ -78,7 +76,6 @@ export function useStorefrontScene(root: RefObject<HTMLElement | null>, layout: 
       const scroll = Math.max(-1, Math.min(1, (box.top + box.height / 2 - innerHeight / 2) / innerHeight));
       for (const { node, d } of layers)
         node.setAttribute("transform", `translate(${(pointer.x * d[0]).toFixed(2)} ${(pointer.y * d[0] * 0.35 + scroll * d[1]).toFixed(2)})`);
-      progress?.style.setProperty("transform", `scaleX(${(tl.time() / LOOP).toFixed(4)})`);
     };
 
     let running = false;
@@ -139,7 +136,6 @@ export function useStorefrontScene(root: RefObject<HTMLElement | null>, layout: 
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
       el.removeEventListener("click", tap);
-      gsap.killTweensOf(tl);
       tl.kill();
       timeline.current = null;
     };
@@ -154,22 +150,5 @@ export function useStorefrontScene(root: RefObject<HTMLElement | null>, layout: 
     else timeline.current?.play();
   };
 
-  /** Fast-forwards (never cuts) to a stage of the journey. */
-  const goTo = (i: number) => {
-    const tl = timeline.current;
-    if (!tl) return;
-    tl.pause();
-    gsap.to(tl, {
-      time: stageTimes[i] + 0.05,
-      duration: 1,
-      ease: "power2.inOut",
-      overwrite: true,
-      onComplete: () => {
-        setStage(i);
-        if (!pausedRef.current) tl.play();
-      },
-    });
-  };
-
-  return { stage, paused, togglePause, goTo };
+  return { paused, togglePause };
 }
