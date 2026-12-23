@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-midnight: #050917;
+  --color-navy: #0a1430;
+  --color-ink: #101b30;
+  --color-slate: #2f4f72; /* the PDF's slate blue, deepened */
+  --color-electric: #2f6bff;
+  --color-cyan: #8fdcff;
+  --color-sky: #a9c4de; /* PDF awning blue */
+  --color-silver: #b9c6da;
+  --color-soft: #f4f6fa;
+  --color-mist: #e4eaf3;
+  --color-warm: #ffd894; /* window light: only ever means "a customer is welcome" */
+  --color-brick: #b5593f;
+  --color-alert: #ffb4a6;
+
+  --text-hero: clamp(2.9rem, 8.6vw, 8.25rem);
+  --text-chapter: clamp(3.4rem, 8.2vw, 8rem);
+  --text-title: clamp(2.6rem, 5.4vw, 5.25rem);
+  --text-lede: clamp(1.125rem, 1.45vw, 1.4rem);
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(0, 0.36 12%, 0.86 26%, 1.045 38%, 1.06 45%, 1.01 62%, 0.997 78%, 1);
+}
+
+@custom-variant stage {
+  @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-midnight);
+    scroll-padding-top: 0;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    color: var(--color-soft);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 4px;
+  }
+  .on-light :focus-visible {
+    outline-color: var(--color-electric);
+  }
+  ::selection {
+    background: var(--color-warm);
+    color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.4vw, 4rem);
+}
+
+/* ---------- Hero entrance (CSS so it never waits for JavaScript) ---------- */
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(0.32em) scale(1.02);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.focus-in {
+  display: inline-block;
+  animation: focus-in 1.1s var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i) * 90ms + 80ms);
+}
+.rise-in {
+  animation: rise-in 0.9s var(--ease-out-soft) backwards;
+  animation-delay: calc(var(--i) * 90ms + 80ms);
+}
+
+/* ---------- Continuous ambience ---------- */
+@keyframes drift {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(90px);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes lamp {
+  50% {
+    opacity: 0.78;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes mote {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(22px, -150px);
+    opacity: 0;
+  }
+}
+@keyframes window-cycle {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  52%,
+  94% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes drive {
+  0% {
+    transform: translateX(-420px);
+  }
+  38%,
+  100% {
+    transform: translateX(2050px);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+@keyframes ambient {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8%, 6%, 0) scale(1.15);
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.a-drift {
+  animation: drift 46s ease-in-out infinite alternate;
+}
+.a-twinkle {
+  animation: twinkle 5s ease-in-out infinite;
+}
+.a-lamp {
+  animation: lamp 4.6s ease-in-out infinite;
+}
+.a-float {
+  animation: float 3.6s ease-in-out infinite;
+}
+.a-mote {
+  animation: mote 9s linear infinite;
+  opacity: 0;
+}
+.a-window {
+  animation: window-cycle 17s linear infinite;
+}
+.a-drive {
+  animation: drive 21s linear infinite;
+}
+.a-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+.a-ambient {
+  animation: ambient 22s ease-in-out infinite alternate;
+}
+.a-caret {
+  animation: caret 1.1s steps(1) infinite;
+}
+[data-active="false"] :is(.a-drift, .a-twinkle, .a-lamp, .a-float, .a-mote, .a-window, .a-drive, .a-sway, .a-ambient, .a-caret) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 767.98px) {
+  .desktop-only {
+    display: none;
+  }
+}
