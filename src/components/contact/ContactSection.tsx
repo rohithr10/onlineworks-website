@@ -31,7 +31,6 @@ export function ContactSection() {
           <h2 data-rise id="contact-title" className="display text-title">Tell us what you’re building.</h2>
           <p data-rise className="mt-6 max-w-[34ch] text-lede leading-snug text-silver">We listen first, then suggest what fits your business.</p>
           <div data-rise className="mt-10 flex flex-col items-start gap-2 lg:mt-14">
-            <a href={site.phone.href} className={linkStyle}>{site.phone.label}<Underline /></a>
             <a href={site.email.href} className={linkStyle}>{site.email.label}<Underline /></a>
           </div>
         </div>

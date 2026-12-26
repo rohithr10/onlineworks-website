@@ -11,7 +11,7 @@ npm start        # serve the build
 
 | To change | Edit |
 | --- | --- |
-| Copy, phone, email, domain, services | `src/content/site.ts` |
+| Copy, email, domain, services | `src/content/site.ts` |
 | Colours, type sizes, easing | `@theme` in `src/app/globals.css` |
 | Storefront story timing and composition | `src/animation/storyline.ts` |
 | How characters walk | `src/animation/walkRig.ts` |

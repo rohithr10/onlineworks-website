@@ -6,8 +6,7 @@ export const site = {
   title: "OnlineWorks | Be the business they find first",
   description:
     "Search, social and websites that help founders turn attention into enquiries.",
-  phone: { label: "+91 98840 27000", href: "tel:+919884027000" },
-  email: { label: "hello@onlineworks.in", href: "mailto:hello@onlineworks.in" },
+  email: { label: "hi@onlineworks.co.in", href: "mailto:hi@onlineworks.co.in" },
 } as const;
 
 export const chapters = {

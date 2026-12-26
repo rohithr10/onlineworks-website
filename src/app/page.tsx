@@ -14,7 +14,6 @@ const jsonLd = {
   name: site.name,
   url: site.url,
   description: site.description,
-  telephone: site.phone.label,
   email: site.email.label,
   makesOffer: Object.values(chapters).flatMap((c) =>
     c.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.text } })),

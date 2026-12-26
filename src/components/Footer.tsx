@@ -60,7 +60,6 @@ export function Footer() {
           <div>
             <h2 className="mb-2 font-semibold">Contact</h2>
             <ul>
-              <li><a className={link} href={site.phone.href}>{site.phone.label}</a></li>
               <li><a className={link} href={site.email.href}>{site.email.label}</a></li>
             </ul>
           </div>

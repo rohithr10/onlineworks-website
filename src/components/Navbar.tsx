@@ -6,7 +6,6 @@ import { PillLink } from "./ui/PillLink";
 
 const links = [
   { label: "Services", href: "#services" },
-  { label: "Connect", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -98,7 +97,6 @@ export function Navbar() {
                 ))}
               </ul>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-5">
-                <a href={site.phone.href} className="block text-xl text-silver">{site.phone.label}</a>
                 <PillLink href="#contact" onClick={() => setOpen(false)} className="w-full">Let’s Talk</PillLink>
               </motion.div>
             </div>
