@@ -1,12 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { site } from "@/content/site";
+import { chapters, site } from "@/content/site";
 import { PillLink } from "./ui/PillLink";
 
 const links = [
   { label: "Services", href: "#services" },
 ];
+
+/** The small-screen menu has a whole screen to fill, so it lists every service chapter. */
+const menuItems = Object.values(chapters).map((c) => ({
+  label: c.title,
+  detail: c.services.map((s) => s.name).join(", "),
+  href: `#${c.id}`,
+}));
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -89,14 +96,18 @@ export function Navbar() {
             className="fixed inset-0 h-dvh overflow-y-auto bg-midnight/92 backdrop-blur-2xl md:hidden"
           >
             <div className="shell flex min-h-full flex-col justify-between gap-10 pb-10 pt-28">
-              <ul className="space-y-1">
-                {links.map((l, i) => (
-                  <motion.li key={l.label} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, type: "spring", stiffness: 210, damping: 26 }}>
-                    <a href={l.href} onClick={() => setOpen(false)} className="display block py-2 text-6xl">{l.label}</a>
+              <ul className="border-t border-white/12">
+                {menuItems.map((m, i) => (
+                  <motion.li key={m.href} className="border-b border-white/12" initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, type: "spring", stiffness: 210, damping: 26 }}>
+                    <a href={m.href} onClick={() => setOpen(false)} className="block py-4">
+                      <span className="display block text-[1.75rem]">{m.label}</span>
+                      <span className="mt-1.5 block text-[0.9rem] text-silver">{m.detail}</span>
+                    </a>
                   </motion.li>
                 ))}
               </ul>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-5">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-4">
+                <a href={site.email.href} className="flex min-h-11 items-center text-base text-silver">{site.email.label}</a>
                 <PillLink href="#contact" onClick={() => setOpen(false)} className="w-full">Let’s Talk</PillLink>
               </motion.div>
             </div>
