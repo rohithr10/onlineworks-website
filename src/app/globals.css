@@ -18,10 +18,10 @@
   --color-brick: #b5593f;
   --color-alert: #ffb4a6;
 
-  --text-hero: clamp(2.9rem, 8.6vw, 8.25rem);
-  --text-chapter: clamp(3.4rem, 8.2vw, 8rem);
-  --text-title: clamp(2.6rem, 5.4vw, 5.25rem);
-  --text-lede: clamp(1.125rem, 1.45vw, 1.4rem);
+  --text-hero: clamp(2.25rem, 5.6vw, 5rem);
+  --text-chapter: clamp(2.25rem, 5vw, 4.5rem);
+  --text-title: clamp(1.9rem, 3.6vw, 3.5rem);
+  --text-lede: clamp(1rem, 1.2vw, 1.15rem);
 
   --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: linear(0, 0.36 12%, 0.86 26%, 1.045 38%, 1.06 45%, 1.01 62%, 0.997 78%, 1);

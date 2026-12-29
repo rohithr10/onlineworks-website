@@ -50,8 +50,8 @@ export function ServiceChapter({ chapter, icons, build, arrangement, tone, z, fi
           <div className="flex gap-4">
             <Icon aria-hidden strokeWidth={1.75} className={`mt-0.5 size-6 shrink-0 ${t.icon}`} />
             <div>
-              <h4 className="text-[1.3rem] font-semibold leading-tight tracking-[-0.025em]">{s.name}</h4>
-              <p className={`mt-1.5 text-[1.04rem] leading-snug ${t.muted}`}>{s.text}</p>
+              <h4 className="text-[1.15rem] font-semibold leading-tight tracking-[-0.025em]">{s.name}</h4>
+              <p className={`mt-1.5 text-[0.95rem] leading-snug ${t.muted}`}>{s.text}</p>
             </div>
           </div>
         </div>

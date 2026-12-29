@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 export const fieldBox = (error?: string) =>
-  `peer w-full rounded-2xl border bg-white/[0.055] px-5 text-[1.06rem] text-soft outline-none transition-[border-color,background-color,box-shadow] duration-300 hover:bg-white/[0.08] focus:bg-white/[0.09] focus:shadow-[0_0_0_4px_rgb(143_220_255/0.16)] ${error ? "border-alert focus:border-alert" : "border-[#7288ab] focus:border-cyan"}`;
+  `peer w-full rounded-2xl border bg-white/[0.055] px-5 text-base text-soft outline-none transition-[border-color,background-color,box-shadow] duration-300 hover:bg-white/[0.08] focus:bg-white/[0.09] focus:shadow-[0_0_0_4px_rgb(143_220_255/0.16)] ${error ? "border-alert focus:border-alert" : "border-[#7288ab] focus:border-cyan"}`;
 
 export const floatLabel =
-  "pointer-events-none absolute left-5 top-[1.15rem] origin-left text-[1.06rem] text-silver transition-transform duration-300 ease-out-soft";
+  "pointer-events-none absolute left-5 top-[1.15rem] origin-left text-base text-silver transition-transform duration-300 ease-out-soft";
 export const floated = "-translate-y-[0.72rem] scale-[0.76]";
 
 export function FieldError({ id, error }: { id: string; error?: string }) {
@@ -14,7 +14,7 @@ export function FieldError({ id, error }: { id: string; error?: string }) {
     <div id={id} aria-live="polite">
       <AnimatePresence initial={false}>
         {error && (
-          <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden text-[0.94rem] text-alert">
+          <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }} className="overflow-hidden text-[0.875rem] text-alert">
             <span className="block pt-2">{error}</span>
           </motion.p>
         )}

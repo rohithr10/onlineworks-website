@@ -53,12 +53,12 @@ export function Navbar() {
         className={`absolute inset-0 border-b border-white/10 bg-midnight/82 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-500 ${scrolled && !open ? "opacity-100" : "opacity-0"}`}
       />
       <nav aria-label="Main" className="shell relative z-10 flex h-18 items-center justify-between">
-        <a href="#top" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center text-[1.3rem] font-medium tracking-[-0.03em]">
+        <a href="#top" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center text-[1.15rem] font-medium tracking-[-0.03em]">
           {site.name}
         </a>
         <div className="hidden items-center gap-9 md:flex">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className="group relative py-3 text-[0.98rem] text-soft/85 transition-colors hover:text-white">
+            <a key={l.label} href={l.href} className="group relative py-3 text-[0.92rem] text-soft/85 transition-colors hover:text-white">
               {l.label}
               <span className="absolute inset-x-0 bottom-2 h-px origin-right scale-x-0 bg-warm transition-transform duration-500 ease-out-soft group-hover:origin-left group-hover:scale-x-100" />
             </a>
@@ -100,8 +100,8 @@ export function Navbar() {
                 {menuItems.map((m, i) => (
                   <motion.li key={m.href} className="border-b border-white/12" initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, type: "spring", stiffness: 210, damping: 26 }}>
                     <a href={m.href} onClick={() => setOpen(false)} className="block py-4">
-                      <span className="display block text-[1.75rem]">{m.label}</span>
-                      <span className="mt-1.5 block text-[0.9rem] text-silver">{m.detail}</span>
+                      <span className="display block text-[1.5rem]">{m.label}</span>
+                      <span className="mt-1.5 block text-[0.875rem] text-silver">{m.detail}</span>
                     </a>
                   </motion.li>
                 ))}

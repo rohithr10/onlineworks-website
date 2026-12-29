@@ -85,7 +85,7 @@ export function ServiceSelect({ value, error, onChange, onBlur }: Props) {
                 <li
                   key={o} id={`service-${i}`} role="option" aria-selected={value === o}
                   onPointerDown={(e) => e.preventDefault()} onPointerEnter={() => setActive(i)} onClick={() => pick(i)}
-                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3.5 text-[1.03rem] ${i === active ? "bg-white/12 text-white" : "text-[#d3deec]"}`}
+                  className={`flex min-h-11 cursor-pointer items-center justify-between rounded-xl px-3.5 text-[0.95rem] ${i === active ? "bg-white/12 text-white" : "text-[#d3deec]"}`}
                 >
                   {o}
                   {value === o && <Check aria-hidden className="size-4.5 text-warm" />}

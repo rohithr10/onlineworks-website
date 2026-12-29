@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 
 const linkStyle =
-  "group relative inline-flex min-h-12 items-center text-[clamp(1.3rem,2.1vw,1.85rem)] font-medium tracking-[-0.03em]";
+  "group relative inline-flex min-h-12 items-center text-[clamp(1.1rem,1.5vw,1.35rem)] font-medium tracking-[-0.03em]";
 const Underline = () => (
   <span className="absolute inset-x-0 bottom-1.5 h-px bg-white/25"><span className="block h-full origin-right scale-x-0 bg-warm transition-transform duration-500 ease-out-soft group-hover:origin-left group-hover:scale-x-100" /></span>
 );

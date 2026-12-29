@@ -43,15 +43,15 @@ function FooterStreet() {
 
 export function Footer() {
   const year = useSyncExternalStore(noSubscribe, () => new Date().getFullYear(), () => BUILD_YEAR);
-  const link = "inline-flex min-h-11 items-center text-[1.04rem] text-silver transition-colors hover:text-white";
+  const link = "inline-flex min-h-11 items-center text-[0.95rem] text-silver transition-colors hover:text-white";
   return (
     <footer className="relative z-40 overflow-clip bg-midnight">
       <div className="shell pb-8 pt-16">
         <div className="flex justify-end"><FooterStreet /></div>
         <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <a href="#top" className="text-[clamp(2.4rem,4.6vw,4rem)] font-medium leading-none tracking-[-0.05em]">{site.name}</a>
-            <p className="mt-4 text-[1.04rem] text-silver">Be the business they find first.</p>
+            <a href="#top" className="text-[clamp(1.75rem,3vw,2.75rem)] font-medium leading-none tracking-[-0.05em]">{site.name}</a>
+            <p className="mt-4 text-[0.95rem] text-silver">Be the business they find first.</p>
           </div>
           <nav aria-label="Services">
             <h2 className="mb-2 font-semibold">Services</h2>
@@ -65,8 +65,8 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex items-center justify-between border-t border-white/12 pt-6">
-          <p className="text-[0.94rem] text-silver">© {year} {site.name}</p>
-          <a href="#top" className="group inline-flex min-h-11 items-center gap-3 text-[0.98rem] text-silver transition-colors hover:text-white">
+          <p className="text-[0.875rem] text-silver">© {year} {site.name}</p>
+          <a href="#top" className="group inline-flex min-h-11 items-center gap-3 text-[0.92rem] text-silver transition-colors hover:text-white">
             Back to top
             <span className="grid size-11 place-items-center rounded-full border border-white/20 transition-colors group-hover:border-white/50"><ArrowUp aria-hidden className="size-4.5 transition-transform duration-300 group-hover:-translate-y-0.5" /></span>
           </a>

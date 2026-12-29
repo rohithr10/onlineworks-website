@@ -88,8 +88,8 @@ export function CustomerJourney() {
               <li key={s.title} className="relative flex items-center gap-6 md:block">
                 <svg data-lamp={i} aria-hidden viewBox="-46 -46 92 92" className="w-[3.9rem] shrink-0 overflow-visible md:hidden">{i === 0 && <Defs />}<Globe i={i} /></svg>
                 <div data-step={i}>
-                  <h3 className="text-[1.65rem] font-semibold tracking-[-0.035em] stage:text-[2rem]">{s.title}</h3>
-                  <p className="mt-1 text-[1.08rem] text-silver">{s.text}</p>
+                  <h3 className="text-[1.3rem] font-semibold tracking-[-0.035em] stage:text-[1.5rem]">{s.title}</h3>
+                  <p className="mt-1 text-[0.98rem] text-silver">{s.text}</p>
                 </div>
               </li>
             ))}

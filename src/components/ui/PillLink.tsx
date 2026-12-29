@@ -12,7 +12,7 @@ export function PillLink({ href, children, variant = "solid", size = "md", class
     <a
       href={href}
       onClick={onClick}
-      className={`inline-flex items-center justify-center rounded-full font-medium tracking-tight transition-[background-color,border-color,box-shadow,scale] duration-300 active:scale-[0.97] ${size === "sm" ? "min-h-10 px-5 text-[0.94rem]" : "min-h-13 px-7 text-[1.06rem]"} ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full font-medium tracking-tight transition-[background-color,border-color,box-shadow,scale] duration-300 active:scale-[0.97] ${size === "sm" ? "min-h-10 px-5 text-[0.875rem]" : "min-h-13 px-7 text-[0.98rem]"} ${styles[variant]} ${className}`}
     >
       {children}
     </a>
